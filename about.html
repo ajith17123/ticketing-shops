@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapid-Tick</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<Style>
+
+/* General Section */
+
+body {
+    line-height: 1.6;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    color: var(--color-white);
+    background-color: var(--color-blue);
+}
+body , html {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+:root {
+    --color-blue: #0f172a;
+    --color-sla: #1e293b;
+    --color-silver: #cbd5e1;
+    --color-rose: #f43f5e;
+    --color-white: #ffffff;
+}
+
+/* NavBar Section */
+
+.nav-sec .navbar {
+    background-color: var(--color-sla);
+    padding: 15px 0;
+}
+.nav-sec .navbar-brand {
+    color: var(--color-rose);
+    font-weight: 800;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    transition: 0.4s ease;
+}
+.nav-sec .navbar-brand i {
+    margin-right: 10px;
+}
+.nav-sec .navbar-brand:hover {
+    color: var(--color-white);
+}
+.nav-sec .nav-link {
+    color: var(--color-white);
+    font-weight: 500;
+    transition: 0.3s;
+    margin-right: 10px;
+    text-transform: uppercase;
+}
+.nav-sec .nav-link:hover {
+    color: var(--color-rose);
+}
+.nav-sec .dropdown-menu {
+    background-color: var(--color-sla);
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+.nav-sec .dropdown-item {
+    color: var(--color-white);
+    transition: 0.3s;
+}
+.nav-sec .dropdown-item:hover {
+    background-color: var(--color-rose);
+    color: var(--color-white);
+}
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Footer Section */
+
+.foot-sec {
+    background-color: var(--color-sla);
+    padding: 80px 0 20px;
+}
+.footer-logo {
+    color: var(--color-rose);
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+.footer-logo:hover {
+    color: var(--color-white);
+}
+.footer-desc {
+    color: var(--color-silver);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+.social-icons a {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    text-decoration: none;
+    margin-right: 12px;
+    transition: all 0.3s ease;
+}
+.social-icons a:hover {
+    color: #f43f5e;
+    transform: translateY(-5px);
+}
+.footer-links h5 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    position: relative;
+    color: var(--color-white);
+}
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-links ul li {
+    margin-bottom: 15px;
+}
+.footer-links ul li a {
+    color: var(--color-silver);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+.footer-links ul li a:hover {
+    color: var(--color-rose);
+}
+.footer-links ul li i {
+    font-size: 1.1rem;
+}
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+.footer-bottom p {
+    color: var(--color-silver);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}    
+
+/* About Section */
+
+.about-hero {
+    padding: 80px 0;
+}
+.about-hero .main-head {
+    color: #f43f5e;
+    text-transform: uppercase;
+}
+.about-sec .sub-para {
+    text-align: justify;
+    align-items: center;
+    justify-content: in-word;
+}
+.section-title {
+    color: pink;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.section-title span {
+    color: #f43f5e;
+}
+
+/* Choose Us Section */
+
+.about-we {
+   text-align: center;
+   justify-content: center;
+   text-align: justify;
+}
+.about-we .vid-abou {
+    height: 250px;
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+/* Gallery Section */
+
+.video-sec .vid-gal {
+    width: 100%;
+    height: 500px;
+    border-radius: 30px;
+    object-fit: cover;
+}
+
+/* Contact Section */
+
+.cont-sec .form-control {
+    background-color: var(--color-blue);
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    color: var(--color-white);
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+.cont-sec .form-control::placeholder {
+    color: var(--color-silver);
+    opacity: 0.6;
+}
+.contact-btn {
+    background-color: var(--color-rose);
+    color: var(--color-white);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 10px;
+    transition: 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.contact-btn:hover {
+    background-color: var(--color-white);
+    color: var(--color-rose);
+    transform: translateY(-3px);
+}
+.map-sec {
+    height: 100%;
+    min-height: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--color-sla);
+}
+.text-silver {
+    color: var(--color-silver);
+}
+.text-rose {
+    color: var(--color-rose);
+}
+
+
+/* Media Query */
+
+
+</Style>    
+</head>
+<body>
+
+<main>
+
+<!-- NavBar Section -->
+
+<section class="nav-sec">
+    <nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-ticket-fill"></i>Rapid-Tick</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="login.html">Create Event</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Book Tickets
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="product.html">Movie</a></li>
+            <li><a class="dropdown-item" href="product.html">Events</a></li>
+            <li><a class="dropdown-item" href="product.html">Sports</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About-Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html#cont">Support</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-cart3"></i></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="login.html"><i class="bi bi-person"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</section>
+
+<!-- About Section -->
+
+<section class="about-hero py-5 text-center" style="background-color: var(--color-sla);">
+    <div class="container">
+        <h1 class="main-head" data-aos="fade-down">Rapid-Tick</h1>
+    </div>
+</section>
+
+<section class="about-sec py-5">
+    <div class="container text-center" data-aos="fade-up">
+        <h2 class="section-title">Who <span class="text-rose">We Are</span></h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <p class="sub-para">
+                    Rapid-Tick is a premier digital ticketing platform revolutionizing how you experience entertainment. 
+                    Founded in 2026, we recognized the need for a faster, more secure way to connect fans with their 
+                    favorite movies, sports, and live events. Our platform is built on cutting-edge technology to handle 
+                    high-demand bookings without a glitch. We believe that the journey to an event should be as 
+                    exciting as the event itself. By partnering with top-tier venues and organizers, we bring you 
+                    exclusive access to the most sought-after tickets in town. Our team of tech enthusiasts and 
+                    entertainment lovers works tirelessly to ensure a seamless interface. We don't just sell tickets; 
+                    we deliver memories that last a lifetime. Join our community of over a million users today and 
+                    never miss a moment of the action. Your next adventure starts here at Rapid-Tick.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-we py-5" style="background-color: var(--color-sla);">
+    <div class="container">
+        <h2 class="section-title text-center mb-5" data-aos="fade-right">Why <span class="text-rose">Choose Us</span></h2>
+        <div class="row align-items-center g-4">
+            <div class="col-md-6" data-aos="zoom-in">
+                <video src="Assets/Videos/Movie Ticket at 99 only_99 main movie_Inox movie hall_Pvr movie theatre _pvr _inox _short _gipmall(720P_HD).mp4" class="img-fluid vid-abou" autoplay controls muted loop></video>
+            </div>
+            <div class="col-md-6" data-aos="fade-left">
+                <div class="mb-4">
+                    <h4 class="text-rose"><i class="bi bi-rocket-takeoff me-2"></i>Our Mission</h4>
+                    <p class="text-silver">To provide a lightning-fast and ultra-secure ticketing experience for everyone, everywhere.</p>
+                </div>
+                <div>
+                    <h4 class="text-rose"><i class="bi bi-eye me-2"></i>Our Vision</h4>
+                    <p class="text-silver">To become the world's most trusted entertainment gateway through innovation and transparency.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Section -->
+
+<section class="video-sec py-5">
+    <div class="container">
+        <h2 class="section-title">Gallery</h2>
+        <div class="row g-4">
+            <div class="col-12" data-aos="fade-up">
+                <video src="Assets/Videos/a r rahman live show in dubai(720P_HD).mp4" class="vid-gal" autoplay controls muted loop controls></video>
+            </div>
+            <div class="col-12" data-aos="fade-up">
+                <video src="Assets/Videos/BookMyShow Ticket Booking Tamil 2024 _ How to Book Movie Tickets Online in Bookmyshow Website(720P_60FPS).mp4" class="vid-gal" autoplay controls muted loop controls></video>
+            </div>
+            <div class="col-12" data-aos="fade-up">
+                <video src="Assets/Videos/ICC Cricket World Cup Tickets _ India _ 2023 _ BookMyShow _tickets _bookmyshow _iccworldcup2023(720P_HD).mp4" class="vid-gal" autoplay controls muted loop controls></video>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+
+<section class="cont-sec py-5" id="cont" style="background-color: var(--color-blue);">
+    <div class="container">
+        <h2 class="section-title text-center mb-5" data-aos="fade-down">Contact <span class="text-rose">Us</span></h2>
+        <div class="row g-4">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="p-4 rounded-4" style="background-color: var(--color-sla);">
+                    <h3 class="mb-4">Get In Touch</h3>
+                    <form>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Your Name">
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="4" placeholder="How Can We Help You?"></textarea>
+                        </div>
+                        <button type="submit" class="contact-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="map-sec">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.921430931215!2d77.5945627!3d12.9715987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfad36351a7001!2sBangalore%2C%20Karnataka!5e0!3m2!1sen!2sin!4v171234567890" width="100%" height="100%" style="border:0; min-height: 400px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main> 
+
+<!-- Footer Section -->
+
+<footer class="foot-sec py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="footer-logo"><i class="bi bi-ticket-fill"></i> Rapid-Tick</a>
+                <p class="footer-desc">
+                    Rapid-Tick is your go-to destination for booking movie tickets, sports events, and live concerts. We bring entertainment to your fingertips.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6 footer-links">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="product.html">Movies</a></li>
+                    <li><a href="product.html">Events</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2 col-md-6 footer-links">
+                <h5>Support</h5>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-links">
+                    <h5>Contact Us</h5>
+                    <ul class="mt-4">
+                        <li><a href="mailto:rapid@ticket.com"><i class="bi bi-envelope-fill me-2 text-rose"></i>rapid@ticket.com</a></li>
+                        <li><a href="tel:0000000000"><i class="bi bi-telephone-fill me-2 text-rose"></i>0000000000</a></li>
+                        <li><i class="bi bi-geo-alt-fill me-2 text-rose"></i> Bangalore, India.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 Rapid-Tick. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Script Section -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init(
+    {
+        duration: 1200,
+        once: false,
+    }
+  );
+</script>
+
+</body>
+</html>

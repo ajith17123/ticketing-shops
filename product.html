@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapid-Tick</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<Style>
+
+/* General Section */
+
+body {
+    line-height: 1.6;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    color: var(--color-white);
+    background-color: var(--color-blue);
+}
+body , html {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+:root {
+    --color-blue: #0f172a;
+    --color-sla: #1e293b;
+    --color-silver: #cbd5e1;
+    --color-rose: #f43f5e;
+    --color-white: #ffffff;
+}
+
+/* NavBar Section */
+
+.nav-sec .navbar {
+    background-color: var(--color-sla);
+    padding: 15px 0;
+}
+.nav-sec .navbar-brand {
+    color: var(--color-rose);
+    font-weight: 800;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    transition: 0.4s ease;
+}
+.nav-sec .navbar-brand i {
+    margin-right: 10px;
+}
+.nav-sec .navbar-brand:hover {
+    color: var(--color-white);
+}
+.nav-sec .nav-link {
+    color: var(--color-white);
+    font-weight: 500;
+    transition: 0.3s;
+    margin-right: 10px;
+    text-transform: uppercase;
+}
+.nav-sec .nav-link:hover {
+    color: var(--color-rose);
+}
+.nav-sec .dropdown-menu {
+    background-color: var(--color-sla);
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+.nav-sec .dropdown-item {
+    color: var(--color-white);
+    transition: 0.3s;
+}
+.nav-sec .dropdown-item:hover {
+    background-color: var(--color-rose);
+    color: var(--color-white);
+}
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Footer Section */
+
+.foot-sec {
+    background-color: var(--color-sla);
+    padding: 80px 0 20px;
+}
+.footer-logo {
+    color: var(--color-rose);
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+.footer-logo:hover {
+    color: var(--color-white);
+}
+.footer-desc {
+    color: var(--color-silver);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+.social-icons a {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    text-decoration: none;
+    margin-right: 12px;
+    transition: all 0.3s ease;
+}
+.social-icons a:hover {
+    color: #f43f5e;
+    transform: translateY(-5px);
+}
+.footer-links h5 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    position: relative;
+    color: var(--color-white);
+}
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-links ul li {
+    margin-bottom: 15px;
+}
+.footer-links ul li a {
+    color: var(--color-silver);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+.footer-links ul li a:hover {
+    color: var(--color-rose);
+}
+.footer-links ul li i {
+    font-size: 1.1rem;
+}
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+.footer-bottom p {
+    color: var(--color-silver);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}    
+
+/* Product Section */
+
+.product-sec {
+    background-color: var(--color-blue);
+}
+.section-head-prod {
+    font-weight: 800;
+    font-size: 2.8rem;
+    color: var(--color-white);
+    margin-bottom: 10px;
+}
+.section-head-prod span {
+    color: var(--color-rose);
+}
+.prod-head-para {
+    color: var(--color-silver);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+.cat-head {
+    color: var(--color-white);
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+.product-card {
+    background-color: var(--color-sla);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    height: 100%;
+    overflow: hidden;
+}
+.product-card:hover {
+    transform: translateY(-10px);
+}
+.prod-img {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+.product-card:hover .prod-img {
+    transform: scale(1.05);
+}
+.product-card .badge {
+    background-color: var(--color-rose);
+    color: white;
+    margin-bottom: 15px;
+    font-weight: 500;
+    padding: 6px 12px;
+}
+.product-card .card-title {
+    color: var(--color-white);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.price-tag {
+    color: var(--color-silver);
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+.prod-butt {
+    display: block;
+    text-align: center;
+    background-color: transparent;
+    color: var(--color-rose);
+    border: 2px solid var(--color-rose);
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.prod-butt:hover {
+    background-color: var(--color-rose);
+    color: var(--color-white);
+}
+
+
+/* Media Query */
+
+@media (max-width: 768px) {
+    .hero-sec .carousel-item img {
+        height: 300px;
+        object-fit: cover;
+    }
+    .main-head {
+        font-size: 2rem;
+    }
+    .herohead-sec {
+        padding: 40px 0;
+    }
+    .section-head-prod {
+        font-size: 2rem;
+    }
+    .prod-img {
+        height: 220px;
+    }
+}
+
+</Style>    
+</head>
+<body>
+
+<main>
+
+<!-- NavBar Section -->
+
+<section class="nav-sec">
+    <nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-ticket-fill"></i>Rapid-Tick</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="login.html">Create Event</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Book Tickets
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="product.html">Movie</a></li>
+            <li><a class="dropdown-item" href="product.html">Events</a></li>
+            <li><a class="dropdown-item" href="product.html">Sports</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About-Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html#cont">Support</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-cart3"></i></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="login.html"><i class="bi bi-person"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</section>
+
+<!-- Product Section -->
+
+<section class="product-sec py-5">
+     <div class="container">
+
+          <div class="text-center">
+              <h1 class="section-head-prod">Enjoy Your Time <span>With Us</span></h1>
+              <p class="prod-head-para">Pick Your Favourite Category and Book Your Tickets Now</p>
+          </div>
+
+          <div class="category-sec py-5">
+                <h2 class="cat-head"><i class="bi bi-film me-2"></i> Movies Time</h2>
+                   <div class="row g-4">
+                         <div class="col-12 col-md-4">
+                            <div class="card product-card">
+                                <img src="Assets/Images/Products/Project Hail Mary.jpg" class="img-fluid prod-img" alt="product">
+                                <div class="card-body">
+                                    <span class="badge">Movie</span>
+                                    <h5 class="card-title">Project Hail Mary</h5>
+                                    <p class="price-tag">₹199 onwards</p>
+                                    <a href="login.html" class="prod-butt">Book Now</a>
+                                </div>
+                            </div>
+                         </div>
+
+                        <div class="col-12 col-md-4">
+                            <div class="card product-card">
+                                <img src="Assets/Images/Products/Booth Bangla.jpg" class="img-fluid prod-img" alt="product">
+                                <div class="card-body">
+                                    <span class="badge">Movie</span>
+                                    <h5 class="card-title">Booth Bangla</h5>
+                                    <p class="price-tag">₹150 onwards</p>
+                                    <a href="login.html" class="prod-butt">Book Now</a>
+                                </div>
+                            </div>
+                         </div>
+
+                         <div class="col-12 col-md-4">
+                            <div class="card product-card">
+                                <img src="Assets/Images/Products/Dhurandhar.jpg" class="img-fluid prod-img" alt="product">
+                                <div class="card-body">
+                                    <span class="badge">Movie</span>
+                                    <h5 class="card-title">Dhurandhar The Revenge</h5>
+                                    <p class="price-tag">₹149 onwards</p>
+                                    <a href="login.html" class="prod-butt">Book Now</a>
+                                </div>
+                            </div>
+                         </div>
+
+                   </div>
+          </div>
+
+          <div class="category-sec py-5">
+                <h2 class="cat-head"><i class="bi bi-calendar4-event"></i> Up-coming Events</h2>
+                   <div class="row g-4">
+                         <div class="col-12 col-md-4">
+                            <div class="card product-card">
+                                <img src="Assets/Images/Products/Gorillaz Mountain Tour.jpg" class="img-fluid prod-img" alt="product">
+                                <div class="card-body">
+                                    <span class="badge">World Gardern</span>
+                                    <h5 class="card-title">Gorillaz Mountain Tour</h5>
+                                    <p class="price-tag">₹5000 onwards</p>
+                                    <a href="login.html" class="prod-butt">Book Now</a>
+                                </div>
+                            </div>
+                         </div>
+
+                        <div class="col-12 col-md-4">
+                            <div class="card product-card">
+                                <img src="Assets/Images/Products/Stand up Comedy.jpg" class="img-fluid prod-img" alt="product">
+                                <div class="card-body">
+                                    <span class="badge">Spotlight Studio</span>
+                                    <h5 class="card-title">Stand-Up Comedy Show</h5>
+                                    <p class="price-tag">₹999 onwards</p>
+                                    <a href="login.html" class="prod-butt">Book Now</a>
+                                </div>
+                            </div>
+                         </div>
+
+                         <div class="col-12 col-md-4">
+                            <div class="card product-card">
+                                <img src="Assets/Images/Products/Noida Comedy Bar.jpg" class="img-fluid prod-img" alt="product">
+                                <div class="card-body">
+                                    <span class="badge">Bar Jokes</span>
+                                    <h5 class="card-title">Noida Comedy Bar</h5>
+                                    <p class="price-tag">₹1299 onwards</p>
+                                    <a href="login.html" class="prod-butt">Book Now</a>
+                                </div>
+                            </div>
+                         </div>
+
+                   </div>
+          </div>
+
+          <div class="category-sec py-5">
+                <h2 class="cat-head"><i class="bi bi-dribbble"></i> Enjoy Sports</h2>
+                   <div class="row g-4">
+                         <div class="col-12 col-md-4">
+                            <div class="card product-card">
+                                <img src="Assets/Images/Products/Chennai Super Kings Vs KKN.jpg" class="img-fluid prod-img" alt="product">
+                                <div class="card-body">
+                                    <span class="badge">Tata IPL</span>
+                                    <h5 class="card-title">Chennai Super Kings Vs Kolkata Knight Riders</h5>
+                                    <p class="price-tag">₹6000 onwards</p>
+                                    <a href="login.html" class="prod-butt">Book Now</a>
+                                </div>
+                            </div>
+                         </div>
+
+                        <div class="col-12 col-md-4">
+                            <div class="card product-card">
+                                <img src="Assets/Images/Products/Punjab Kings Vs Lucknow Super Giants.jpg" class="img-fluid prod-img" alt="product">
+                                <div class="card-body">
+                                    <span class="badge">Tata IPL</span>
+                                    <h5 class="card-title">Punjab Kings Vs Lucknow Super Giants</h5>
+                                    <p class="price-tag">₹3000 onwards</p>
+                                    <a href="login.html" class="prod-butt">Book Now</a>
+                                </div>
+                            </div>
+                         </div>
+
+                         <div class="col-12 col-md-4">
+                            <div class="card product-card">
+                                <img src="Assets/Images/Products/Rajasthan Royals vs SRH.jpg" class="img-fluid prod-img" alt="product">
+                                <div class="card-body">
+                                    <span class="badge">Tata IPL</span>
+                                    <h5 class="card-title">Rajasthan Royals Vs Sun RIsers Hyderabad</h5>
+                                    <p class="price-tag">₹4000 onwards</p>
+                                    <a href="login.html" class="prod-butt">Book Now</a>
+                                </div>
+                            </div>
+                         </div>
+
+                   </div>
+          </div>
+
+
+
+     </div>
+</section>
+
+
+
+</main> 
+
+<!-- Footer Section -->
+
+<footer class="foot-sec py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="footer-logo"><i class="bi bi-ticket-fill"></i> Rapid-Tick</a>
+                <p class="footer-desc">
+                    Rapid-Tick is your go-to destination for booking movie tickets, sports events, and live concerts. We bring entertainment to your fingertips.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6 footer-links">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="product.html">Movies</a></li>
+                    <li><a href="product.html">Events</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2 col-md-6 footer-links">
+                <h5>Support</h5>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-links">
+                    <h5>Contact Us</h5>
+                    <ul class="mt-4">
+                        <li><a href="mailto:rapid@ticket.com"><i class="bi bi-envelope-fill me-2 text-rose"></i>rapid@ticket.com</a></li>
+                        <li><a href="tel:0000000000"><i class="bi bi-telephone-fill me-2 text-rose"></i>0000000000</a></li>
+                        <li><i class="bi bi-geo-alt-fill me-2 text-rose"></i> Bangalore, India.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 Rapid-Tick. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Script Section -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init(
+    {
+        duration: 1200,
+        once: false,
+    }
+  );
+</script>
+
+</body>
+</html>

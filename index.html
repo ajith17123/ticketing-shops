@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapid-Tick</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<Style>
+
+/* General Section */
+
+body {
+    line-height: 1.6;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    color: var(--color-white);
+    background-color: var(--color-blue);
+}
+body , html {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+:root {
+    --color-blue: #0f172a;
+    --color-sla: #1e293b;
+    --color-silver: #cbd5e1;
+    --color-rose: #f43f5e;
+    --color-white: #ffffff;
+}
+
+/* NavBar Section */
+
+.nav-sec .navbar {
+    background-color: var(--color-sla);
+    padding: 15px 0;
+}
+.nav-sec .navbar-brand {
+    color: var(--color-rose);
+    font-weight: 800;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    transition: 0.4s ease;
+}
+.nav-sec .navbar-brand i {
+    margin-right: 10px;
+}
+.nav-sec .navbar-brand:hover {
+    color: var(--color-white);
+}
+.nav-sec .nav-link {
+    color: var(--color-white);
+    font-weight: 500;
+    transition: 0.3s;
+    margin-right: 10px;
+    text-transform: uppercase;
+}
+.nav-sec .nav-link:hover {
+    color: var(--color-rose);
+}
+.nav-sec .dropdown-menu {
+    background-color: var(--color-sla);
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+.nav-sec .dropdown-item {
+    color: var(--color-white);
+    transition: 0.3s;
+}
+.nav-sec .dropdown-item:hover {
+    background-color: var(--color-rose);
+    color: var(--color-white);
+}
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Hero Section */
+
+.hero-sec {
+    padding: 20px 0;
+}
+.hero-sec .carousel-inner {
+    border-radius: 30px;
+    overflow: hidden;
+}
+.hero-sec .carousel-item img {
+    height: 550px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* hero-text Section */
+
+.herohead-sec {
+    background-color: var(--color-blue);
+    padding: 80px 0;
+}
+.main-head {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--color-white);
+    margin-bottom: 20px;
+}
+.text-rose {
+    color: var(--color-rose);
+}
+.sub-para {
+    font-size: 1.15rem;
+    color: #cbd5e1;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+.explore-btn {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--color-rose);
+    border: 2px solid var(--color-rose);
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: 0.4s all ease;
+    position: relative;
+    margin-top: 30px;
+}
+.explore-btn:hover {
+    background-color: var(--color-rose);
+    color: var(--color-white);
+    transform: translateY(-3px);
+}
+
+/* Trending Section */
+
+.trending-sec {
+    padding: 60px 0;
+}
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+.event-card {
+    background-color: var(--color-sla);
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.4s;
+    margin-bottom: 30px;
+}
+.event-card:hover {
+    transform: translateY(-10px);
+}
+.event-card img {
+    height: 400px;
+    object-fit: cover;
+}
+.event-card .card-body {
+    padding: 20px;
+}
+.event-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-white);
+}
+.event-tag {
+    font-size: 0.8rem;
+    color: var(--color-rose);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+.btn-book-sm {
+    background-color: var(--color-rose);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 15px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+.btn-book-sm:hover {
+    transform: translateY(1.02);
+    background-color: #1e293b;
+    color: #cbd5e1;
+}    
+
+/* Feature Section */
+
+.features-sec {
+    padding: 80px 0;
+    background-color: var(--color-sla);
+}
+.feature-box {
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 20px;
+    background: var(--color-blue);
+    transition: 0.4s;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.feature-box:hover {
+    border-color: var(--color-rose);
+    transform: translateY(-5px);
+}
+.feature-icon {
+    font-size: 3rem;
+    color: var(--color-rose);
+    margin-bottom: 20px;
+    display: inline-block;
+}
+.feature-box h4 {
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+.feature-box p {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    text-align: justify;
+}
+
+/* Offer Section */
+
+.offers-sec {
+    padding: 80px 0;
+    background-color: var(--color-blue);
+}
+.offer-card {
+    border-radius: 20px;
+    border: 1px solid;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+    height: 100%;
+}
+.offer-card:hover {
+    transform: scale(1.03);
+    border-color: var(--color-rose);
+}
+.offer-icon {
+    font-size: 2.5rem;
+    color: var(--color-rose);
+    margin-right: 20px;
+    margin-left: 20px;
+}
+.promo-code {
+    display: inline-block;
+    color: var(--color-rose);
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: 700;
+    margin-top: 10px;
+    border: 1px solid #f43f5e;
+}
+
+/* About Section */
+
+.about-sec {
+    padding: 80px 0;
+    background-color: var(--color-sla);
+    text-align: center;
+}
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.read-more-btn {
+    display: inline-block;
+    padding: 10px 30px;
+    border: 2px solid var(--color-rose);
+    color: var(--color-white);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: 0.3s ease;
+}
+.read-more-btn:hover {
+    background-color: var(--color-rose);
+    color: white;
+    transform: translateY(-3px);
+}
+.about-sec .sub-para {
+    text-align: justify;
+}
+
+/* Stat Section */
+
+.stat-sec {
+    padding: 60px 0;
+    background-color: var(--color-blue);
+}
+.stat-box {
+    text-align: center;
+    padding: 20px;
+}
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--color-rose);
+    display: block;
+}
+.stat-text {
+    font-size: 1rem;
+    color: var(--color-silver);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* Footer Section */
+
+.foot-sec {
+    background-color: var(--color-sla);
+    padding: 80px 0 20px;
+}
+.footer-logo {
+    color: var(--color-rose);
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+.footer-logo:hover {
+    color: var(--color-white);
+}
+.footer-desc {
+    color: var(--color-silver);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+.social-icons a {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    text-decoration: none;
+    margin-right: 12px;
+    transition: all 0.3s ease;
+}
+.social-icons a:hover {
+    color: #f43f5e;
+    transform: translateY(-5px);
+}
+.footer-links h5 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    position: relative;
+    color: var(--color-white);
+}
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-links ul li {
+    margin-bottom: 15px;
+}
+.footer-links ul li a {
+    color: var(--color-silver);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+.footer-links ul li a:hover {
+    color: var(--color-rose);
+}
+.footer-links ul li i {
+    font-size: 1.1rem;
+}
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+.footer-bottom p {
+    color: var(--color-silver);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}    
+
+/* Media Query */
+
+@media (max-width: 768px) {
+    .hero-sec .carousel-item img {
+        height: 300px;
+        object-fit: cover;
+    }
+    .main-head {
+        font-size: 2rem;
+    }
+    .herohead-sec {
+        padding: 40px 0;
+    }
+}
+
+</Style>    
+</head>
+<body>
+
+<main>
+
+<!-- NavBar Section -->
+
+<section class="nav-sec">
+    <nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-ticket-fill"></i>Rapid-Tick</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="login.html">Create Event</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Book Tickets
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="product.html">Movie</a></li>
+            <li><a class="dropdown-item" href="product.html">Events</a></li>
+            <li><a class="dropdown-item" href="product.html">Sports</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About-Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html#cont">Support</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-cart3"></i></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="login.html"><i class="bi bi-person"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</section>
+
+<!-- Hero Section -->
+
+<section class="hero-sec">
+    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="Assets/Images/1.jpg" class="d-block w-100" alt="Events">
+    </div>
+    <div class="carousel-item">
+      <img src="Assets/Images/2.jpg" class="d-block w-100" alt="Events">
+    </div>
+    <div class="carousel-item">
+      <img src="Assets/Images/3.jpg" class="d-block w-100" alt="Events">
+    </div>
+    <div class="carousel-item">
+      <img src="Assets/Images/4.jpg" class="d-block w-100" alt="Events">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+</section>
+
+<!-- Hero-text Section -->
+
+<section class="herohead-sec py-5 text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <h1 class="main-head" data-aos="fade-down">
+                    Book Your Next <span class="text-rose">Adventure</span>
+                </h1>
+                <p class="sub-para" data-aos="fade-up" data-aos-delay="200">
+                    Discover the latest movies, live events, and thrilling adventures all in one place. 
+                    Your gateway to entertainment is just a click away.
+                </p>
+                    <a href="product.html" class="explore-btn">
+                        Explore Now
+                    </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trending Section -->
+
+<section class="trending-sec">
+    <div class="container">
+        <h2 class="section-title text-center" data-aos="fade-right">Trending <span class="text-rose">Today</span></h2>
+        
+        <div class="row">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="event-card">
+                    <img src="Assets/Images/Dacoit.jpg" class="card-img-top" alt="Movie">
+                    <div class="card-body">
+                        <span class="event-tag">Action / Thriller - Movie</span>
+                        <h5 class="event-title">Dacoit</h5>
+                        <a href="login.html" class="btn-book-sm">Book Tickets</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="event-card">
+                    <img src="Assets/Images/ARR.jpg" class="card-img-top" alt="Music">
+                    <div class="card-body">
+                        <span class="event-tag">Music Concert</span>
+                        <h5 class="event-title">ARR Live in Chennai</h5>
+                        <a href="login.html" class="btn-book-sm">Book Tickets</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="event-card">
+                    <img src="Assets/Images/CSK vs MI.jpg" class="card-img-top" alt="Sports">
+                    <div class="card-body">
+                        <span class="event-tag">Sports / Cricket</span>
+                        <h5 class="event-title">IPL: CSK vs MI</h5>
+                        <a href="login.html" class="btn-book-sm">Book Tickets</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Offer Section -->
+
+<section class="offers-sec">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-right">Exclusive <span class="text-rose">Offers</span></h2>
+        
+        <div class="row g-4">
+            <div class="col-md-6" data-aos="flip-left" data-aos-delay="100">
+                <div class="offer-card">
+                    <div class="offer-badge">New User</div>
+                    <div class="offer-icon">
+                        <i class="bi bi-tag-fill"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Flat 20% OFF</h4>
+                        <p class="mb-0 text-silver">On your first movie ticket booking.</p>
+                        <span class="promo-code">FIRST20</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6" data-aos="flip-left" data-aos-delay="200">
+                <div class="offer-card">
+                    <div class="offer-badge">Bank Offer</div>
+                    <div class="offer-icon">
+                        <i class="bi bi-credit-card-2-back-fill"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Buy 1 Get 1 Free</h4>
+                        <p class="mb-0 text-silver">Using HDFC Credit Cards on weekends.</p>
+                        <span class="promo-code">HDFCBOGO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature Section -->
+
+<section class="features-sec">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4>Secure Checkout</h4>
+                    <p>Your transactions are protected with industry-leading encryption and security protocols.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
+                    <h4>Instant E-Tickets</h4>
+                    <p>No more waiting! Get your tickets delivered to your mail and phone instantly after booking.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <h4>24/7 Support</h4>
+                    <p>Our dedicated team is here to help you with any booking issues or queries anytime.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+
+<section class="about-sec">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-8" data-aos="fade-up">
+                <div class="about-content">
+                    <h2 class="section-title">Who <span class="text-rose">We Are</span></h2>
+                    <p class="sub-para mb-4">
+                        Rapid-Tick is more than just a ticketing platform; we are your ultimate gateway to the world of entertainment. 
+                        Whether it's a blockbuster movie, a high-octane sports match, or an unforgettable live concert, we ensure your seat is reserved with just a few clicks.
+                    </p>
+                    <p class="sub-para">
+                        Our mission is to bridge the gap between fans and their favorite experiences through a seamless, 
+                        secure, and lightning-fast booking process.
+                    </p>
+                    <a href="about.html" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stat Section -->
+
+<section class="stat-sec">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-box">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-text">Cities</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-box">
+                    <span class="stat-number">1M+</span>
+                    <span class="stat-text">Users</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stat-box">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-text">Events</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="400">
+                <div class="stat-box">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-text">Support</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main> 
+
+<!-- Footer Section -->
+
+<footer class="foot-sec py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="footer-logo"><i class="bi bi-ticket-fill"></i> Rapid-Tick</a>
+                <p class="footer-desc">
+                    Rapid-Tick is your go-to destination for booking movie tickets, sports events, and live concerts. We bring entertainment to your fingertips.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6 footer-links">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="product.html">Movies</a></li>
+                    <li><a href="product.html">Events</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2 col-md-6 footer-links">
+                <h5>Support</h5>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-links">
+                    <h5>Contact Us</h5>
+                    <ul class="mt-4">
+                        <li><a href="mailto:rapid@ticket.com"><i class="bi bi-envelope-fill me-2 text-rose"></i>rapid@ticket.com</a></li>
+                        <li><a href="tel:0000000000"><i class="bi bi-telephone-fill me-2 text-rose"></i>0000000000</a></li>
+                        <li><i class="bi bi-geo-alt-fill me-2 text-rose"></i> Bangalore, India.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 Rapid-Tick. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Script Section -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init(
+    {
+        duration: 1200,
+        once: false,
+    }
+  );
+</script>
+
+</body>
+</html>
